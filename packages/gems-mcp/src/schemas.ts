@@ -58,6 +58,15 @@ export const GemChangelogSchema = z.object({
   format: z.enum(['full', 'summary']).optional().default('full'),
 });
 
+export const GemGitHubStatsSchema = z.object({
+  gem_name: z
+    .string()
+    .min(1, 'Gem name cannot be empty')
+    .max(50, 'Gem name too long')
+    .regex(/^[a-zA-Z0-9_-]+$/, 'Invalid gem name format'),
+  include_details: z.boolean().optional().default(false),
+});
+
 export const GemfileParserSchema = z.object({
   file_path: z
     .string()
@@ -453,6 +462,26 @@ export const gemChangelogInputSchema = {
       description: 'Format of the changelog output (full or summary)',
       enum: ['full', 'summary'],
       default: 'full',
+    },
+  },
+  required: ['gem_name' as const],
+  additionalProperties: false,
+};
+
+export const gemGitHubStatsInputSchema = {
+  type: 'object' as const,
+  properties: {
+    gem_name: {
+      type: 'string' as const,
+      description: 'Name of the gem to get GitHub statistics for',
+      minLength: 1,
+      maxLength: 50,
+      pattern: '^[a-zA-Z0-9_-]+$',
+    },
+    include_details: {
+      type: 'boolean' as const,
+      description: 'Include additional repository details (language, topics, size, etc.)',
+      default: false,
     },
   },
   required: ['gem_name' as const],
@@ -856,6 +885,7 @@ export type GemVersionsInput = z.infer<typeof GemVersionsSchema>;
 export type LatestVersionInput = z.infer<typeof LatestVersionSchema>;
 export type GemDependenciesInput = z.infer<typeof GemDependenciesSchema>;
 export type GemChangelogInput = z.infer<typeof GemChangelogSchema>;
+export type GemGitHubStatsInput = z.infer<typeof GemGitHubStatsSchema>;
 export type GemfileParserInput = z.infer<typeof GemfileParserSchema>;
 export type GemPinInput = z.infer<typeof GemPinSchema>;
 export type GemUnpinInput = z.infer<typeof GemUnpinSchema>;

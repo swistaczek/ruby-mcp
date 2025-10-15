@@ -8,6 +8,7 @@ A Model Context Protocol (MCP) server for interacting with the RubyGems.org API 
 - **Version Management**: Get all versions, latest stable, or prerelease versions
 - **Gem Details**: Retrieve comprehensive metadata including authors, licenses, and documentation
 - **Dependency Analysis**: Analyze runtime and development dependencies, plus reverse dependencies
+- **GitHub Stats**: Get repository statistics including stars, forks, issues for gems hosted on GitHub
 - **Gemfile Operations**: Parse, add gems to, and manipulate Gemfile configurations
 - **Gemspec Management**: Add dependencies to .gemspec files with version constraints
 - **Version Constraints**: Pin/unpin gems with configurable version constraints
@@ -66,6 +67,18 @@ Analyze gem dependencies and reverse dependencies.
   gem_name: string;       // Name of the gem
 }
 ```
+
+### ⭐ get_github_stats
+Get GitHub repository statistics for a gem including stars, forks, watchers, and issues.
+
+```typescript
+{
+  gem_name: string;               // Name of the gem
+  include_details?: boolean;      // Include additional repository details
+}
+```
+
+Returns: repository URL, star count, fork count, watcher count, open issues, and optionally language, creation date, license, topics, and more.
 
 ### 📄 parse_gemfile
 Parse a Gemfile to extract gem dependencies.

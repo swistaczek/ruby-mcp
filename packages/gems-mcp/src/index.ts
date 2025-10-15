@@ -18,6 +18,7 @@ import { SearchTool } from './tools/search.js';
 import { DetailsTool } from './tools/details.js';
 import { VersionsTool } from './tools/versions.js';
 import { ChangelogTool } from './tools/changelog.js';
+import { GitHubStatsTool } from './tools/github-stats.js';
 import { GemfileParserTool } from './tools/gemfile-parser.js';
 import { GemPinTool } from './tools/pin.js';
 import { GemAddTool } from './tools/add.js';
@@ -36,6 +37,7 @@ import {
   LatestVersionSchema,
   GemDependenciesSchema,
   GemChangelogSchema,
+  GemGitHubStatsSchema,
   GemfileParserSchema,
   GemPinSchema,
   GemUnpinSchema,
@@ -57,6 +59,7 @@ export class GemsServer {
   private detailsTool: DetailsTool;
   private versionsTool: VersionsTool;
   private changelogTool: ChangelogTool;
+  private githubStatsTool: GitHubStatsTool;
   private gemfileParserTool: GemfileParserTool;
   private gemPinTool: GemPinTool;
   private gemAddTool: GemAddTool;
@@ -87,6 +90,7 @@ export class GemsServer {
     this.detailsTool = new DetailsTool({ client: this.client });
     this.versionsTool = new VersionsTool({ client: this.client });
     this.changelogTool = new ChangelogTool({ client: this.client });
+    this.githubStatsTool = new GitHubStatsTool({ client: this.client });
     this.gemfileParserTool = new GemfileParserTool({
       projectManager: this.projectManager,
     });
@@ -173,6 +177,17 @@ export class GemsServer {
         inputSchema: GemChangelogSchema.shape,
       },
       async (args) => this.changelogTool.execute(args)
+    );
+
+    // Register get_github_stats tool
+    this.server.registerTool(
+      'get_github_stats',
+      {
+        description:
+          'Get GitHub repository statistics for a gem including stars, forks, watchers, and issues',
+        inputSchema: GemGitHubStatsSchema.shape,
+      },
+      async (args) => this.githubStatsTool.execute(args)
     );
 
     // Register parse_gemfile tool
